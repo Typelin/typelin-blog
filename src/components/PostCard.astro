@@ -67,7 +67,7 @@ const { remarkPluginFrontmatter } = await render(entry);
         <PostMetadata published={published} updated={updated} tags={tags} category={category} hideUpdateDate={true} hideTagsForMobile={true} maxTags={3} class="post-card__meta mb-4"></PostMetadata>
 
         <!-- word count, read time, and page views (底部小字行) -->
-        <div class="post-card__stats text-black/40 dark:text-white/40 flex transition items-center flex-wrap">
+        <div class="post-card__stats text-black/65 dark:text-white/70 flex transition items-center flex-wrap">
             <div>{remarkPluginFrontmatter.words} 字</div>
             <div>|</div>
             <div>{remarkPluginFrontmatter.minutes} 分鐘</div>
@@ -98,7 +98,7 @@ const { remarkPluginFrontmatter } = await render(entry);
                   class="transition opacity-0 group-hover:opacity-100 scale-50 group-hover:scale-100 text-white text-5xl">
             </Icon>
         </div>
-        <ImageWrapper src={image} basePath={path.join("content/posts/", getDir(entry.id))} alt="Cover Image of the Post"
+        <ImageWrapper src={image} basePath={path.join("content/posts/", getDir(entry.id))} alt=""
                   class="w-full h-full">
         </ImageWrapper>
     </a>}
@@ -131,6 +131,22 @@ const { remarkPluginFrontmatter } = await render(entry);
 
     .post-card__body {
         min-width: 0;
+    }
+
+    .post-card__title { text-wrap: pretty; overflow-wrap: anywhere; line-break: strict; }
+    .post-card__title:focus-visible, .post-card__cover:focus-visible {
+        outline: 3px solid var(--primary);
+        outline-offset: 3px;
+    }
+    @media (min-width: 768px) {
+        .post-card--featured .post-card__cover {
+            width: 39%;
+            top: 50%;
+            bottom: auto;
+            aspect-ratio: 8/5;
+            transform: translateY(-50%);
+        }
+        .post-card--featured:has(.post-card__cover) .post-card__body { width: 60%; }
     }
 
     /* 文章卡跟著可用寬度縮放，不讓 125%/150% 瀏覽器縮放時標題顯得過度巨大。 */
@@ -202,6 +218,19 @@ const { remarkPluginFrontmatter } = await render(entry);
             padding-top: 1.2rem;
         }
 
+        .post-card:not(.post-card--featured):has(.post-card__cover) {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 26%;
+            align-items: start;
+        }
+        .post-card:not(.post-card--featured) .post-card__body { padding-right: .25rem; }
+        .post-card:not(.post-card--featured) .post-card__title { font-size: 1.22rem; }
+        .post-card:not(.post-card--featured) .post-card__cover {
+            order: 0;
+            margin-top: 1.2rem;
+            height: auto;
+            aspect-ratio: 1;
+        }
         .post-card__cover {
             position: relative !important;
             inset: auto !important;

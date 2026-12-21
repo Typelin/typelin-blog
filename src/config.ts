@@ -74,6 +74,11 @@ export const navBarConfig: NavBarConfig = {
 			external: false,
 		},
 		{
+			name: "作品集",
+			url: "https://dev.typelin.me/",
+			external: true,
+		},
+		{
 			name: "課表",
 			url: "/schedule/",
 			external: false,

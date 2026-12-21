@@ -33,6 +33,7 @@ let links: NavBarLink[] = navBarConfig.links.map(
         <div class="hidden lg:flex min-w-0 items-center">
             {links.map((l) => {
                 return <a aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null}
+                          rel={l.external ? "noopener noreferrer" : null}
                           class="btn-plain scale-animation rounded-lg h-11 font-bold px-2.5 xl:px-3.5 2xl:px-4 active:scale-95 whitespace-nowrap"
                 >
                     <div class="flex items-center">
