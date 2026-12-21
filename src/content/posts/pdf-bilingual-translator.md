@@ -1,113 +1,108 @@
 ---
-title: 我做了一個 PDF 雙語翻譯工具，最後連空白都要測
+title: 為了對照英文論文和規格書，我做了一個 PDF 雙語翻譯工具
 published: 2026-12-22
-description: 一段貼上就壞掉的 Python、兩欄黏在一起的分數，還有一頂跑錯位置的帽子。從試翻兩頁到匯出，帶你看我怎麼做這套 Windows 開源工具。
+description: 我習慣先讀繁中，遇到公式、數字或接腳定義再回頭查英文。每次切回原稿，都得重新找一次剛才讀到的那一行。我想省掉的就是這一步。
 image: /images/posts/pdf-bilingual-translator/reader.webp
 tags: ["PDF", "Python", "AI 工具", "開源專案"]
 category: "💻 技術實戰"
 ---
 
-初版做完時，左邊是原文，右邊是繁中，程式碼也排得整整齊齊。我從第二頁選了 `class Student:` 到 `asha.average()`，貼進編輯器。
+為了能邊讀繁中、邊核對英文，我做了 **PDF Bilingual Translator**。把論文拖進去，左邊保留原稿，右邊顯示同一頁的譯文。
 
-八行程式碼，全部靠左。
+**GitHub 專案**：[Typelin/pdf-bilingual-translator](https://github.com/Typelin/pdf-bilingual-translator)
 
-![初版閱讀器貼出的八行 Python，函式和類別都從第一欄開始](/images/posts/pdf-bilingual-translator/code-copy-before.png)
+[下載 Windows 版](https://github.com/Typelin/pdf-bilingual-translator/releases/latest) · [互動比較修正前後](https://dev.typelin.me/#pdf-bilingual-translator)
 
-原來 PDF 只要把 `def` 畫在右邊一點，人眼就看得出縮排，檔案裡卻不一定有那四個空白。換一個更好的翻譯模型，也不會讓瀏覽器在複製時把空白補回來。
+Windows 10／11 x64 · 臺灣繁中 · AGPL-3.0 開源
 
-我後來在閱讀器裡加了[依字元座標重建縮排的邏輯](https://github.com/Typelin/pdf-bilingual-translator/blob/v1.1.1/app/code_spaces.py)。只處理能判定欄位的等寬程式碼，拿不準就讓瀏覽器照常複製。用同一版 Chromium 開同一份譯文，再貼一次，這回四格、八格縮排和兩個空行都回來了。Python 的 `ast.parse` 也能解析這一段，測試不用執行貼上的程式。
+## 雷達模組的寫入保護是哪一腳？
 
-![修正後，同一份譯文貼出的 Python 保留了兩層縮排](/images/posts/pdf-bilingual-translator/code-copy-fixed.png)
+我的 [60GHz 專案](https://60gigahertz.uk/demo)用的是 MR60BHA2。翻到規格書第 6 頁，光是接腳表就有 31 列。要確認寫入保護怎麼觸發，得把腳位編號、代號和說明放在一起看。
 
-這就是我做 [PDF Bilingual Translator](https://github.com/Typelin/pdf-bilingual-translator) 花最多心思的部分。我讀論文時會回頭查定義、點引用、抄數字，偶爾也想把範例貼去試。這些動作，逐一變成了我的測試。
+![MR60BHA2 規格書第 6 頁局部。對照英文和繁中，第 2 腳 WP 都在同一列，說明是寫入保護、低電位有效。](/images/posts/pdf-bilingual-translator/mr60-pinout.webp)
 
-**[下載 Windows 版](https://github.com/Typelin/pdf-bilingual-translator/releases/latest)** · [在作品集切換修正前後的實例](https://dev.typelin.me/#pdf-bilingual-translator)
+看**第 2 腳 WP**，英文是 *Write protection active low*，譯文是「寫入保護，低電位有效」。如果說明往下偏一列，就會對到第 3 腳 HOLD。就算每個字都翻對了，我還是會查錯腳位。
 
-## 先挑一頁最難翻的試試
+## 第一版先解決「怎麼讀」
 
-這套工具以 AGPL-3.0 開源，適用於 Windows 10／11 x64，目前目標語言固定為臺灣繁中。底層由 PDFMathTranslate-next 與 BabelDOC 負責版面分析和翻譯流程。我在這個基礎上做了本機書庫、雙語閱讀器、PDF 排版修補和更新器。
+我用 [PDFMathTranslate-next](https://github.com/PDFMathTranslate/PDFMathTranslate-next) 和 [BabelDOC](https://github.com/funstory-ai/BabelDOC) 分析版面、翻譯內文，再用 PDF.js 顯示原稿和譯文。我自己做了本機書庫、分批翻譯和雙語閱讀器。
 
-1. 從上面的下載頁選 Windows ZIP，解壓到可寫入的資料夾，雙擊 `啟動翻譯工具.bat`。v1.1.1 下載包約 7.1 MB，第一次啟動需要連網安裝獨立的 Python 3.12 環境，另下載約 350 MB 的模型、字型等資源。裝好約占 1.5 GB，不必先裝 Python。
-2. 瀏覽器開啟後選翻譯服務。想先試用可以選免金鑰 Google 渠道；如果文件不能外傳，先看下面的本機模型設定。
-3. 拖入能選取文字的 PDF，挑摘要和一頁有表格或公式的內容。例如輸入 `1,6` 就只翻第一頁和第六頁。**封面也算一頁**，請看閱讀器的頁碼，不要照頁腳印的數字填。
-4. 確認術語跟欄位沒問題，再翻全文。中途取消也能接續已完成的批次，記得保留快取，沿用相同服務組、模型與原文語言。想換服務比較譯文，先下載舊版，避免被新結果取代。
+長文件先翻兩頁，讓我能先讀摘要，再決定要不要繼續。拿 56 頁的 FIPS 203 來測，前兩頁約 48 秒就能讀，整份則花了約 6 分 24 秒。這次用的是 OpenAI 相容 API，關閉思考與術語表，併發數設為 8。
 
-閱讀器可以在左右對照、上下對照、只看原文和只看譯文之間切換。目錄、縮圖、頁碼和文件內的引用都可以跳頁；搜尋會同時找原文與譯文，並把同一組對應詞一起標亮。
+有時我只記得某個詞的英文。按 Ctrl+F 搜尋 **key**，就能在另一側看到「金鑰」出現在哪裡。橘色是目前這一組，按 Enter 會跳到下一組。
 
-長文件會先翻兩頁，接著每批 4、8、16 頁，之後每批最多 16 頁。先完成的頁面可以先讀。拿 56 頁的技術標準 FIPS 203 來說，我用 OpenAI 相容 API，關閉思考和術語表、併發設為 8，約 48 秒就能讀前兩頁，整份約 6.4 分鐘，用了約 18.7 萬 token。這是一次實測，換模型、硬體或尖峰時段都會有差。
+![在 FIPS 203 的定義表搜尋 key，原文和同一列的「金鑰」一起標成橘色。](/images/posts/pdf-bilingual-translator/paired-search-preview.png)
 
-## 重新換行後，帽子該戴在誰頭上？
+搜尋會用現有的術語表和內建詞彙比對同頁位置，不必再問模型。遇到同一個字有好幾種譯法，兩邊就不一定配得上。
 
-看這段[主成分迴歸論文](https://arxiv.org/abs/2301.01543)的譯文。第一行裡有戴帽子的 β，也有沒戴的 β。統計裡，一個可以是估計量，另一個是要估計的參數。
+## 從 v1.0.1 到 v1.1.0，哪些內容該留在原位？
 
-![估計量段落中的 β 帽號、下標與公式（7），來自 v1.1.1 驗收](/images/posts/pdf-bilingual-translator/beta.png)
+第一個取捨出現在論文的演算法框。框裡有行號、縮排和公式，把整段當成一般英文重排，連「第幾行屬於哪一層迴圈」都可能看不出來。到了 v1.0.1，我讓有橫線和行號的演算法框保留原樣，只翻開頭的說明句。
 
-麻煩在於 PDF 可以把帽號和 β 當成兩個獨立字形。英文翻成中文後，β 跟著句子換行，帽號卻留在上一行。要是直接挑最近的 β，排出來可能很漂亮，意思卻變了。
+這招用在表格上就不夠了。接腳說明得翻成中文，分數卻得留在自己的欄位。到了 v1.1.0，我把幾個容易混在一起的問題分開處理。
 
-1.1.1 專門修正翻譯重排後獨立數學帽號（例如 `β̂`、`σ̂`）的錯行與錯配。修補時會核對原稿的字形順序與字型；條件不唯一就保留原狀，不用猜測把帽號搬到另一個變數上。
+### 表格裡的四個分數，只剩三串數字
 
-![技術文件的行內公式、上下標與中文段落左右對照](/images/posts/pdf-bilingual-translator/math-inline-side-by-side.png)
+下面這列原本有四個分數。早期譯文的前兩欄擠成了 **78.781.9**。如果要把結果抄進試算表，第一個數字該在哪裡斷開？
 
-發布前我用 50 份歷史譯文（含同篇不同批次），共 367 頁做離線回放。這次改動落在 13 頁、37 個帽號。我把其他字形的順序、座標和字型逐項比對，再把修過的 PDF 丟回去跑第二次，結果是零次改動。這樣才能確認重開書庫時，帽號不會一次比一次偏。
+![同一列實驗結果，修正前頭兩欄黏在一起，修正後可分別讀出 78.7、81.9、80.0 和 83.1。](/images/posts/pdf-bilingual-translator/score-pair.webp)
 
-也有一份舊譯文，帽號回來了，除式和下標的順序卻早已打亂。這種情況得回頭核對原稿，不能指望移動一頂帽子就把公式救回來。
+我改用原稿的框線和欄界[計算每一格能放多少字](https://github.com/Typelin/pdf-bilingual-translator/blob/v1.1.1/app/table_cells.py)。修完後，78.7 和 81.9 之間隔了 6.55 pt。再從輸出的 PDF 擷取文字，這次能分別讀到兩個值。
 
-## 78.781.9 是多少分？
+### 點不到引用，卻點得到下面的空白
 
-多欄論文的表格不是「整頁置中」就能解決。跨欄表、單欄表、表題和上框的距離都要分開量測；數字也不能因為中文字變長就黏成一串。
+這張圖裡，**綠框是引用編號，紅框是滑鼠能點的地方**。看上半部的 [5]，連結其實在下一行的空白處。
 
-早期輸出可能把兩個分數擠成 `78.781.9`，修正後會保留欄位間距，讓 `78.7` 和 `81.9` 仍然是兩個可以選取、搜尋和讀回的數值。
+![引用位置對照：初版的紅框落在編號 5 下方，修正後兩個紅框分別套住 5 和 6。](/images/posts/pdf-bilingual-translator/citation-pair.webp)
 
-![上圖兩欄分數黏在一起；下圖 78.7 和 81.9 之間隔了 6.55 pt](/images/posts/pdf-bilingual-translator/scores.png)
+PDF 把文字和連結分開存。英文翻成中文，句子換行了，連結卻還記著舊座標。我改在排版完成後，按引用編號實際落下的位置重設點擊範圍。譯文若漏了編號，就只保留原文那一側的連結。
 
-我還得檢查一種肉眼看不到的錯位：文字移動了，引用的點擊框卻留在原地。拿同一份文件的三個引用，換四種字型，分別在譯文 PDF、雙語 PDF 左欄和右欄測試，這 36 次都指向預期的第 50 頁。[這裡有其他樣本的量測與截圖](https://github.com/Typelin/pdf-bilingual-translator/blob/v1.1.1/README.zh-TW.md)。
+我拿這份文件的 3 個引用，換 4 種字型，在譯文 PDF、雙語 PDF 左右兩欄各測一次。36 次都跳到預期的第 50 頁。
 
-## 選模型之前，先決定文件能不能離開電腦
+### 複製 Python，貼上後縮排全沒了
 
-工具不綁單一模型或帳號，支援：
+下面兩次複製用的是**同一份譯文、同一版 Chromium**，只換了閱讀器。看第二行的 `def` 和它底下的 `self.name`。
 
-- 免金鑰 Google 渠道，適合先試用；大量請求可能遇到限流。
-- OpenAI、Gemini、Claude、DeepSeek，以及支援 Chat Completions 的 OpenAI 相容 API。
-- LM Studio、Ollama 等本機相容 API。
+![同一段 Python 的貼上結果。初版八行全部靠左，修正後方法縮排四格、方法內文八格。](/images/posts/pdf-bilingual-translator/python-pair.webp)
 
-雲端 API 和 Google 渠道會把待翻譯文字送到你選定的服務商；本機模型則可以把處理留在自己的電腦。書庫、版面分析與 PDF 匯出都在本機處理，API 金鑰存於 Windows 認證管理員，不寫進明文設定檔。機密文件仍然要先確認模型端點和服務商資料政策。
+PDF 可以靠字元的位置呈現縮排，文字裡卻未必有空格。所以這次我改的是[閱讀器的複製功能](https://github.com/Typelin/pdf-bilingual-translator/blob/v1.1.1/app/code_spaces.py)。遇到等寬程式碼，就用字元寬度和每行的起點推算該補幾格；看不出固定欄距時，仍交給瀏覽器複製。
 
-使用 API 或本機模型時，可以選「加強專業術語一致性」。它會先分析用詞，再把相關術語隨段落送出。我把前面那份 56 頁文件開啟術語表重測，用量從約 18.7 萬增加到 23.7 萬 token。只想掃過摘要的話，我會先關著。雲端費用由服務商計算，取消翻譯也不會撤回已送出的請求。
+這段範例貼回去之後，四格、八格縮排和兩個空行都回來了。我用 Python 的 `ast.parse` 檢查貼出的文字，確認語法能解析，全程不必執行範例。
 
-## 查一個詞，把整份文件帶走
+## v1.1.1：同一行有兩個 β，帽號該放哪裡？
 
-在閱讀器按 `Ctrl+F` 搜尋 `key`，這份文件右側的「金鑰」也會亮起來。按 Enter 跳到下一組。對應詞來自已有的術語表和內建詞彙，再比對同頁的位置；搜尋本身不會呼叫模型，譯法不同時也不一定配得到。
+在前一版，我已經把公式裡需要一起移動的字形分組。像下圖的 ℝ 和上標 H，修正後兩個字的起點相距 7.879 pt，和原稿一樣。
 
-![原文與譯文的雙語搜尋同步標亮](/images/posts/pdf-bilingual-translator/paired-search-preview.png)
+![早期重排時 ℝ 與右上角的 H 重疊，修正後兩個字形分開。](/images/posts/pdf-bilingual-translator/superscript-pair.webp)
 
-搜尋支援大小寫、全半形、斷行、連字號和中英文空格的容錯；找不到完全相同的字串時，會嘗試顯示相近結果。閱讀器也支援目錄、縮圖、引用連結和「最近閱讀」，長文件不用靠滾輪找回章節。
+但在這篇[主成分迴歸論文](https://arxiv.org/abs/2301.01543)裡，光看距離就會出錯。看下面第一行：前一個 β 上面有帽號，代表估計量；後一個 β 沒有，是要估計的參數。
 
-翻譯完成後可以在本機切換原稿風格、標楷體、微軟正黑體或新細明體，不會再次呼叫翻譯 API。下載時可選：
+![v1.1.1 譯文局部：第一行的估計量帶帽號，後方的參數 β 不帶帽號。](/images/posts/pdf-bilingual-translator/beta.png)
 
-- **譯文 PDF**：保留原本頁寬，適合列印和單語閱讀。
-- **雙語 PDF**：頁面加寬，左側原文、右側譯文，頁數與原稿相同。
+有些 PDF 把帽號和字母分成兩個字形。譯文一換行，字母跑到下一行，帽號還留在原地。要是把它移到最近的 β 上，整句話就可能換了意思。
 
-![可下載譯文 PDF 或加寬雙語 PDF](/images/posts/pdf-bilingual-translator/reader-export.png)
+我在 [v1.1.1](https://github.com/Typelin/pdf-bilingual-translator/releases/tag/v1.1.1) 改用原稿的字形順序和字型核對。只有一個變數符合時才移動帽號；有兩個可能的答案，就維持原狀。
 
-手機也可以在同一個可信任的 Wi-Fi 下，從設定頁掃 QR Code 或輸入 6 位數配對碼閱讀。文件仍然在電腦上翻譯，手機只是連線到本機書庫，不是把 PDF 上傳到第三方網站。
+### 為什麼同一批文件要修兩次？
 
-手機閱讀期間，電腦端要保持開啟。用完請按「設定 → 關閉服務」，只把分頁關掉，程式還會在背景跑。
+因為我希望舊書庫能直接套用新版排版。假如每開一次文件，程式就把帽號再挪一點，第一次看起來正確也沒用。
 
-## 已經翻好的書，要再付一次錢嗎？
+發布前，我把 50 份歷史譯文（含同篇不同批次）共 367 頁拿來重跑。第一遍調整了 13 頁上的 37 個帽號，其他字形的位置和順序都沒變。**第二遍沒有再移動任何一個帽號。**
 
-這次不用。從 1.1.0 到 [1.1.1](https://github.com/Typelin/pdf-bilingual-translator/releases/tag/v1.1.1)，等排隊和翻譯中的工作結束後，到「設定 → 軟體更新」下載更新。重開書庫裡的文件就會用舊譯文重新排版，不會再呼叫翻譯 API。之前存到別處的 PDF 則要重新下載。還在用 1.0.x 的話，請照[使用說明](https://github.com/Typelin/pdf-bilingual-translator/blob/v1.1.1/使用說明.md)先手動升級一次。
+這也留下了一個沒解決的例子：有份舊譯文的帽號歸位了，分式和下標的次序卻早已打亂。碰到這種公式，我還是會對照左邊的原稿。
 
-更新器也會從 App 內檢查新版本、核對 SHA-256、先備份舊版；如果新版沒有正常啟動，會自動還原。書庫、閱讀進度、設定、API 金鑰和 runtime 都會保留。
+[查看開發過程的量測與原始截圖](https://github.com/Typelin/pdf-bilingual-translator/blob/v1.1.1/README.zh-TW.md) · [各版本改動](https://github.com/Typelin/pdf-bilingual-translator/blob/v1.1.1/CHANGELOG.md)
 
-## 目前的限制
+## 用自己的 PDF 試翻兩頁
 
-它不是 OCR，也不是保證學術出版品質的排版軟體。使用前請知道：
+1. 在 Windows 10／11 x64 [下載 ZIP](https://github.com/Typelin/pdf-bilingual-translator/releases/latest)，解壓後雙擊 `啟動翻譯工具.bat`。首次啟動需要連網，會自動安裝 Python、模型和字型，裝好約占 1.5 GB。
+2. 選翻譯服務。公開文件可以先試免金鑰的 Google 渠道，也可以用自己的 API。**雲端服務會收到待翻譯文字**；文件不能外傳時，請先確認 LM Studio 或 Ollama 連到自己電腦上的模型。
+3. 拖入能選取文字的 PDF，挑摘要和一頁最想核對的內容。輸入 `1,6` 就只翻第 1 和第 6 頁，封面也算一頁。純掃描檔要先做 OCR。
 
-- 需要有文字層的 PDF；純圖片掃描檔要先 OCR。
-- 無框線密集表格、旋轉標註、行內程式碼、公式與引文仍建議和原稿核對。
-- 有框線和行號的演算法虛擬碼會保留結構，主要翻譯說明句。
-- 只提供 PDF 匯出，沒有 Word 匯出或 PDF/A 認證。
-- 目前目標語言是臺灣繁體中文。
-- 長文件的時間、token 和費用取決於模型、併發與服務商負載。
+工具目前譯成臺灣繁中。想列印就選「譯文 PDF」，保留原本頁寬；想帶著原稿一起讀，就選「雙語 PDF」，每頁左英右中，頁數不變。
 
-如果你也想[下載試試](https://github.com/Typelin/pdf-bilingual-translator/releases/latest)，挑一份你最熟的 PDF。找一個你知道答案的數字，點一個你知道會跳去哪裡的引用。最後，記得把程式碼貼出來看看。這是我做完這個專案之後，每次都會多做的一步。
+![閱讀器的下載選單：可選原寬譯文 PDF，或把原文與譯文排在同一頁的雙語 PDF。](/images/posts/pdf-bilingual-translator/reader-export.png)
+
+已經用 v1.1.0 翻過的文件，可以從「設定 → 軟體更新」升級，重開書庫裡的文件就能套用修正，不必再付一次翻譯費。先前另存的 PDF 要重新下載。舊版升級、手機配對和續翻步驟都放在[使用說明](https://github.com/Typelin/pdf-bilingual-translator/blob/v1.1.1/使用說明.md)。
+
+如果只試一頁，我會挑接腳表那一頁。讀完「低電位有效」，能一眼確認它指的是第 2 腳 WP，這份譯文對我就有用了。
