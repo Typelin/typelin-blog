@@ -9,7 +9,7 @@ category: "💻 技術實戰"
 
 為了能邊讀繁中、邊核對英文，我做了 **PDF Bilingual Translator**。把論文拖進去，左邊保留原稿，右邊顯示同一頁的譯文。
 
-**GitHub 專案**  
+**GitHub 專案**\
 [Typelin/pdf-bilingual-translator](https://github.com/Typelin/pdf-bilingual-translator)
 
 [下載 Windows 版](https://github.com/Typelin/pdf-bilingual-translator/releases/latest) · [互動比較修正前後](https://dev.typelin.me/#pdf-bilingual-translator)
