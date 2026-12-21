@@ -9,13 +9,14 @@ category: "💻 技術實戰"
 
 為了能邊讀繁中、邊核對英文，我做了 **PDF Bilingual Translator**。把論文拖進去，左邊保留原稿，右邊顯示同一頁的譯文。
 
-**GitHub 專案**：[Typelin/pdf-bilingual-translator](https://github.com/Typelin/pdf-bilingual-translator)
+**GitHub 專案**  
+[Typelin/pdf-bilingual-translator](https://github.com/Typelin/pdf-bilingual-translator)
 
 [下載 Windows 版](https://github.com/Typelin/pdf-bilingual-translator/releases/latest) · [互動比較修正前後](https://dev.typelin.me/#pdf-bilingual-translator)
 
-Windows 10／11 x64 · 臺灣繁中 · AGPL-3.0 開源
+Windows 版 · 臺灣繁中 · AGPL-3.0
 
-## 雷達模組的寫入保護是哪一腳？
+## 哪一腳控制寫入保護？
 
 我的 [60GHz 專案](https://60gigahertz.uk/demo)用的是 MR60BHA2。翻到規格書第 6 頁，光是接腳表就有 31 列。要確認寫入保護怎麼觸發，得把腳位編號、代號和說明放在一起看。
 
