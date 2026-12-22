@@ -1,13 +1,13 @@
 ---
-title: 我做了一個開源 PDF 雙語翻譯工具，專門處理翻完會壞掉的表格和公式
+title: 我做了一個開源 PDF 雙語翻譯工具，讓學生和上班族免費翻譯論文
 published: 2026-12-22
-description: 拖進英文論文，左邊看原稿、右邊看繁中。這篇用前後對比圖，記錄翻譯後疊字、錯欄、公式跑位、引用點不到和程式碼掉縮排，我各是怎麼修的。
+description: 給要讀英文論文的學生和上班族，免費使用。拖進 PDF，左邊看原稿、右邊看繁中。這篇用前後對比圖，記錄翻譯後疊字、錯欄、公式跑位、引用點不到和程式碼掉縮排，我各是怎麼修的。
 image: /images/posts/pdf-bilingual-translator/reader.webp
 tags: ["PDF", "Python", "AI 工具", "開源專案"]
 category: "💻 技術實戰"
 ---
 
-我做了一個開源的 PDF 雙語翻譯工具。把英文論文拖進去，左邊是原稿，右邊是同一頁的繁體中文。翻譯可以接自己的 API、本機模型，或免金鑰的 Google 渠道。
+我做了一個開源的 PDF 雙語翻譯工具，給要讀英文論文的學生和上班族免費使用。把 PDF 拖進去，左邊是原稿，右邊是同一頁的繁體中文。翻譯可以接自己的 API、本機模型，或免金鑰的 Google 渠道。
 
 - **GitHub 專案**：[Typelin/pdf-bilingual-translator](https://github.com/Typelin/pdf-bilingual-translator)
 - **下載**：[Windows 免安裝版](https://github.com/Typelin/pdf-bilingual-translator/releases/latest)
