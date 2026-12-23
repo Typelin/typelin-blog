@@ -11,11 +11,10 @@ import remarkDirective from "remark-directive";/* Handle directives */
 import remarkGithubAdmonitionsToDirectives from "remark-github-admonitions-to-directives";
 import remarkMath from "remark-math";
 import remarkSectionize from "remark-sectionize";
-import { imageFallbackConfig, siteConfig } from "./src/config.ts";
+import { siteConfig } from "./src/config.ts";
 import { AdmonitionComponent } from "./src/plugins/rehype-component-admonition.mjs";
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
 import { UrlCardComponent } from "./src/plugins/rehype-component-url-card.mjs";
-import rehypeImageFallback from "./src/plugins/rehype-image-fallback.mjs";
 import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
@@ -37,18 +36,7 @@ export default defineConfig({
     trailingSlash: "always",
     output: "static",
     redirects: {
-      "/donate": "/sponsors",
-      "/ak": "https://akile.io/register?aff_code=503fe5ea-e7c5-4d68-ae05-6de99513680e",
-      "/kook": "https://kook.vip/K29zpT",
-      "/long": "https://iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii.iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii.in/",
-      "/mly": "https://muleyun.com/aff/GOTRJLPN",
-      "/tg": "https://t.me/+_07DERp7k1ljYTc1",
-      "/tit": "https://t.me/+_07DERp7k1ljYTc1",
-      "/tly": "https://tianlicloud.cn/aff/HNNCFKGP",
-      "/wly": "https://wl.awcmam.com/#/register?code=FNQwOQBM",
-      "/yyb": "https://www.rainyun.com/acofork_?s=bilibili",
-      "/iku": "https://ikuuu.de/auth/register?code=Bjou",
-      "/esa": "https://tianchi.aliyun.com/specials/promotion/freetier/esa?taskCode=25254&recordId=c856e61228828a0423417a767828d166"
+      "/donate": "/sponsors"
     },
     integrations: [swup({
         theme: false,
@@ -139,7 +127,6 @@ export default defineConfig({
         rehypePlugins: [
             rehypeKatex,
             rehypeSlug,
-            [rehypeImageFallback, imageFallbackConfig],
             [
                 rehypeComponents,
                 {

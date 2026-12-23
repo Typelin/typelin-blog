@@ -1,12 +1,10 @@
 import type {
 	ExpressiveCodeConfig,
 	GitHubEditConfig,
-	ImageFallbackConfig,
 	LicenseConfig,
 	NavBarConfig,
 	ProfileConfig,
 	SiteConfig,
-	UmamiConfig,
 } from "./types/config";
 import { LinkPreset } from "./types/config";
 
@@ -135,19 +133,6 @@ export const licenseConfig: LicenseConfig = {
 	url: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
 };
 
-export const imageFallbackConfig: ImageFallbackConfig = {
-	enable: false,
-	originalDomain: "https://eopfapi.acofork.com/pic?img=ua",
-	fallbackDomain: "https://eopfapi.acofork.com/pic?img=ua",
-};
-
-export const umamiConfig: UmamiConfig = {
-	enable: false, // 禁用 Umami，改用 Cloudflare Workers
-	baseUrl: "",
-	shareId: "",
-	timezone: "Asia/Taipei",
-};
-
 // Cloudflare Workers 計數器配置
 export const cfCounterUrl = "https://counter.typelin.me";
 export const counterDevMode = false; // [開發者模式] 開啟時無視 24 小時限制，每次刷新都會計入訪客
@@ -158,7 +143,7 @@ export const expressiveCodeConfig: ExpressiveCodeConfig = {
 
 export const gitHubEditConfig: GitHubEditConfig = {
 	enable: true,
-	baseUrl: "https://github.com/Typelin/fuwari/blob/main/src/content/posts",
+	baseUrl: "https://github.com/Typelin/typelin-blog/blob/main/src/content/posts",
 };
 
 // todoConfig removed from here

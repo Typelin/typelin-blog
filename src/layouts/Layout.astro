@@ -11,7 +11,6 @@ import {
 } from "@/config";
 import ReadingProgress from "@components/control/ReadingProgress.astro";
 import CFCounter from "@components/control/CFCounter.astro";
-import DeferredAnalytics from "@components/control/DeferredAnalytics.astro";
 import ConfigCarrier from "@components/ConfigCarrier.astro";
 import MotionRuntime from "@components/control/MotionRuntime.astro";
 import {
@@ -272,7 +271,6 @@ const bannerOffset =
 
 
 		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={`${Astro.site}rss.xml`}/>
-		<DeferredAnalytics />
 	</head>
 	<body class=" min-h-screen transition " class:list={[{"lg:is-home": isHomePage, "is-home": isHomePage, "enable-banner": enableBanner}]}
 		  data-overlayscrollbars-initialize
