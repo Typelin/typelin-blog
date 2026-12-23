@@ -23,8 +23,9 @@ const friends = Object.values(
 
         <!-- 申請友站連結 -->
             <p class="text-sm text-black/60 dark:text-white/60 mb-4">
-            想交換友站連結嗎？<a target="_blank" rel="noopener noreferrer" href="https://github.com/Typelin/fuwari/tree/main/src/data/friends" class="transition link text-[var(--primary)] font-medium underline">到 GitHub 提交申請</a>
+            想交換友站連結嗎？<a target="_blank" rel="noopener noreferrer" href="https://github.com/Typelin/typelin-blog/issues/new" class="transition link text-[var(--primary)] font-medium underline">到 GitHub 提交申請</a>
             </p>
+        {friends.length === 0 && <p class="py-10 text-center text-black/60 dark:text-white/60">目前還沒有友站。</p>}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             {friends.map((friend) => (
                 <a href={friend.url} target="_blank" class="friend-card">
@@ -37,7 +38,7 @@ const friends = Object.values(
                         </div>
                         <div class="font-bold text-black dark:text-white">{friend.name}</div>
                     </div>
-                    <div class="text-sm text-black/50 dark:text-white/50">{friend.description}</div>
+                    <div class="text-sm text-black/60 dark:text-white/60">{friend.description}</div>
                 </a>
             ))}
         </div>
