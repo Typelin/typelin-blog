@@ -61,7 +61,7 @@ The source of [typelin.me](https://typelin.me), a Traditional Chinese blog on AI
 
 ## Getting started
 
-**Prerequisites:** Node.js 22.12+ and pnpm 9 (enabled through Corepack).
+**Prerequisites:** Node.js 22.23.4+ and pnpm 9 (enabled through Corepack).
 
 ```bash
 git clone https://github.com/Typelin/typelin-blog.git
@@ -90,7 +90,7 @@ The site is deployed by Cloudflare Pages on every push to `main`.
 | --- | --- |
 | Build command | `pnpm build` |
 | Build output directory | `dist` |
-| Node.js version | `22.12` or later |
+| Node.js version | `22.23.4` or later |
 
 To run your own copy, update `site` in `astro.config.mjs` and `siteConfig`, `profileConfig` and `cfCounterUrl` in `src/config.ts`, then replace the posts in `src/content/posts/`. The view counter is optional and requires a separately deployed Worker with a D1 database.
 

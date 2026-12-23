@@ -61,7 +61,7 @@
 
 ## 快速開始
 
-**需求：** Node.js 22.12+，以及透過 Corepack 啟用的 pnpm 9。
+**需求：** Node.js 22.23.4+，以及透過 Corepack 啟用的 pnpm 9。
 
 ```bash
 git clone https://github.com/Typelin/typelin-blog.git
@@ -90,7 +90,7 @@ pnpm dev                      # http://localhost:4321/
 | --- | --- |
 | Build command | `pnpm build` |
 | Build output directory | `dist` |
-| Node.js 版本 | `22.12` 以上 |
+| Node.js 版本 | `22.23.4` 以上 |
 
 要架設自己的版本，請修改 `astro.config.mjs` 的 `site`，以及 `src/config.ts` 的 `siteConfig`、`profileConfig`、`cfCounterUrl`，再替換 `src/content/posts/` 裡的文章。瀏覽計數器為選用功能，需另外部署搭配 D1 資料庫的 Worker。
 
