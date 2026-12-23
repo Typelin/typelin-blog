@@ -2,7 +2,7 @@
 title: "本地 AI 崛起與顯存（VRAM）之戰：從大語言模型、二次元桌寵到 ComfyUI 搭配 Civitai 生圖的前導指南"
 published: 2026-06-09
 description: "深入探討在本地端執行 AI（Local AI）的重大意義，剖析為什麼顯示卡顯存（VRAM）是決定體驗的黃金指標。並盤點 GitHub 上最熱門的本地 AI 項目，包括大語言模型（LLM）、二次元互動桌寵（Desktop Pets）與 ComfyUI 搭配 Civitai 本地生圖，帶您發揮硬體極限！"
-image: "/images/posts/civitai-featured-images-2026.png"
+image: "/images/posts/civitai-featured-images-2026.webp"
 tags: ["本地 AI", "硬體調優", "ComfyUI", "Civitai", "二次元桌寵"]
 category: "💻 技術實戰"
 draft: false
@@ -107,7 +107,7 @@ ComfyUI 的強大之處在於圖片就是工作流的載體。Civitai 上的每�
 3. 如果右側顯示有 **ComfyUI** 圖示，直接點擊下載按鈕中的 **Download Metadata**（或是直接下載該圖片本身，因為 ComfyUI 的工作流數據會直接寫入 PNG 的元數據中）。
 4. 你也可以在 Civitai 的 **Articles** 或專門的工作流板塊直接下載 `.json` 格式的工作流描述檔。
 
-![ComfyUI Node Interface](/images/posts/comfyui_screenshot.png)
+![ComfyUI Node Interface](/images/posts/comfyui_screenshot.webp)
 *圖：ComfyUI 典型的節點式工作流操作介面*
 
 ---
@@ -121,7 +121,7 @@ ComfyUI 的強大之處在於圖片就是工作流的載體。Civitai 上的每�
       ![ComfyUI-Manager Menu Panel](/images/posts/comfyui_manager_menu.png)
    - 點擊 **Install Missing Custom Nodes**。
    - Manager 會自動掃描當前工作流，列出所有紅色的缺失插件，勾選並點擊一鍵安裝。
-      ![ComfyUI-Manager Missing Nodes Installation](/images/posts/comfyui_manager_missing.png)
+      ![ComfyUI-Manager Missing Nodes Installation](/images/posts/comfyui_manager_missing.webp)
    - 安裝完成後，重啟你的 ComfyUI 後端程式，重新整理網頁，紅色的缺失節點就會全部恢復正常！
 
 ---

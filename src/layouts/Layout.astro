@@ -1,4 +1,6 @@
 ---
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import "@fontsource/roboto/400.css";
 import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
@@ -55,7 +57,12 @@ if (!banner || typeof banner !== "string" || banner.trim() === "") {
 // Social preview image: the post cover when given, otherwise the site banner.
 // Only site-root paths and absolute URLs can be expressed as an og:image URL.
 const ogImageSrc = ogImage && (ogImage.startsWith("/") || /^https?:\/\//.test(ogImage)) ? ogImage : siteConfig.banner.src;
-const ogImageUrl = /^https?:\/\//.test(ogImageSrc) ? ogImageSrc : new URL(ogImageSrc, Astro.site ?? Astro.url).href;
+// Some chat apps cannot preview WebP, so prefer the PNG/JPEG original when it exists.
+const ogImageFile =
+	[".png", ".jpg", ".jpeg"]
+		.map((ext) => ogImageSrc.replace(/\.webp$/, ext))
+		.find((path) => path !== ogImageSrc && existsSync(join(process.cwd(), "public", path))) ?? ogImageSrc;
+const ogImageUrl = /^https?:\/\//.test(ogImageFile) ? ogImageFile : new URL(ogImageFile, Astro.site ?? Astro.url).href;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 
 // TODO don't use post cover as banner for now

@@ -27,7 +27,7 @@ draft: false
 > **官方公告分析**
 > 下圖為 Google 公布的最新方案分級說明，明確區分了「Pro」與「Ultra」在模型獲取與信用機制上的差異。
 > 
-> ![Antigravity AI Credits 公告](/images/posts/antigravity_quota_screenshot.png)
+> ![Antigravity AI Credits 公告](/images/posts/antigravity_quota_screenshot.webp)
 > *(圖片註：Google 官方對 AI Credits 與方案分級的聲明資料)*
 
 ---

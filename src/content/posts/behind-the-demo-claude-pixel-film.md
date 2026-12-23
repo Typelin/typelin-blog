@@ -3,7 +3,7 @@ title: "我跟 Claude 做了一支動畫短片《幕後》：每一格畫面都�
 published: 2026-10-15
 updated: 2026-10-15
 description: "一支 4 分 12 秒的像素動畫短片，沒有用生成影片或生成音樂的工具，每一格畫面、每一個音都是 Claude 寫程式算出來的。這篇放影片，順便聊聊它在技術上是怎麼實現的，以及用到的開源倉庫。"
-image: "/images/posts/behind-the-demo-2026-10/thumb.png"
+image: "/images/posts/behind-the-demo-2026-10/thumb.webp"
 tags: ["Claude", "像素動畫", "程式化影片", "嵌入式系統"]
 category: "💻 技術實戰"
 draft: false
@@ -39,11 +39,11 @@ draft: false
 - **配樂跟音效**：用 Python 的 numpy 從聲波開始合成。鼓、弦樂、鐘琴、鍵盤聲、水滴聲，全部從正弦波和雜訊做起。
 - **畫面、聲音、字幕讀的是同一份時間軸**：所以按 Enter 的那一下、水流出來的那一刻，聲音都會剛好對上。
 
-![開場：3D 筆電慢慢打開](/images/posts/behind-the-demo-2026-10/lid-3d.png)
+![開場：3D 筆電慢慢打開](/images/posts/behind-the-demo-2026-10/lid-3d.webp)
 
 *開場的筆電。從斜角繞到正面，這個角度才看得出它有厚度。*
 
-![片中的 Claude Code 介面](/images/posts/behind-the-demo-2026-10/claude-code.png)
+![片中的 Claude Code 介面](/images/posts/behind-the-demo-2026-10/claude-code.webp)
 
 *Claude Code 的介面也是程式畫的，狀態列、待辦清單、auto-accept 都有做出來。*
 
@@ -76,7 +76,7 @@ timeline.json（全片的時間軸：每一拍發生什麼、每句台詞何時�
 5. **聲音全部是合成的**：馬林巴、鐘琴、弦樂、鼓組都是用正弦波疊泛音、雜訊加濾波器做出來，最後過一個前視限幅器，把真峰值壓在 -1.5 dBTP 以下。
 6. **用數字代替眼睛和耳朵**：寫程式的 AI 看不到影片動起來、也聽不到聲音，所以每次渲完都會跑一個檢查工具，量畫面有沒有卡住、是不是太暗、響度、靜音段長度、字幕夠不夠時間讀。
 
-![展場畫面：網頁儀表板與 Claude 小視窗](/images/posts/behind-the-demo-2026-10/hall-offline.png)
+![展場畫面：網頁儀表板與 Claude 小視窗](/images/posts/behind-the-demo-2026-10/hall-offline.webp)
 
 *展場畫面裡的儀表板、Claude 小視窗、路過的人影，都是同一支 renderFrame(t) 算出來的。*
 
@@ -105,7 +105,7 @@ timeline.json（全片的時間軸：每一拍發生什麼、每句台詞何時�
 做完最大的感覺是：現在很多作品背後，其實都多了一個熬夜陪你的 AI。
 就想說做一支片，記錄一下這件事。
 
-![片尾的大字](/images/posts/behind-the-demo-2026-10/ending.png)
+![片尾的大字](/images/posts/behind-the-demo-2026-10/ending.webp)
 
 如果你也有過那種比賽前一晚的經驗，歡迎到 [YouTube](https://youtu.be/T5c3rG8xEw4) 看完整版，留言跟我說說 🙌
 

@@ -3,7 +3,7 @@ title: "[8/20 更新] 實測！6 個模型跑相同 Prompt：誰是野狗誰是�
 published: 2026-08-14
 updated: 2026-08-20
 description: "實測主流模型跑相同 Prompt！深度復盤 grok2api 自建中轉與 xAI IP 降智假說、真 Grok 4.6 官方 Build 滿血補測與降智前後震撼對比、DeepSeek V4 系列評測爭議，以及 Gemini 3.7 Flash 在「鵜鶘騎自行車 SVG 動畫」實戰中的具體表現。"
-image: "/images/posts/model-eval-2026-08/linyi-deepseek-whale-cover.png"
+image: "/images/posts/model-eval-2026-08/linyi-deepseek-whale-cover.webp"
 tags: ["AI 模型", "模型評測", "Gemini", "Grok", "DeepSeek"]
 category: "💻 技術實戰"
 draft: false
@@ -34,7 +34,7 @@ draft: false
 | **爭議與輕量** | DeepSeek V4 Pro 0813 (max)<br>GLM-5.2 (max)<br>GPT-5.6 Luna (max)<br>Motif 3<br>MiniMax-M3 | 53<br>53<br>52<br>47<br>45 | DeepSeek V4 Pro 僅獲 53 分，與 Flash 版本未能拉開實質代差。 |
 | **邊緣基座** | Nemotron 3 Ultra<br>Gemini 3.5 Flash-Lite<br>Solar Open2 250B | 38<br>37<br>37 | 僅適合輕量摘要與超低延遲邊緣任務，不建議用於 Agent 開發。 |
 
-![2026 年 8 月主流 AI 模型實測跑分與性價比對比卡片](/images/posts/model-eval-2026-08/aa-eval-benchmark-card.png)
+![2026 年 8 月主流 AI 模型實測跑分與性價比對比卡片](/images/posts/model-eval-2026-08/aa-eval-benchmark-card.webp)
 
 從基準數據來看，有兩個顯著的趨勢：
 1. **Gemini 3.7 Flash (High)** 取得了 56 分，直接跨過了 DeepSeek V4 Pro（53 分）與 GPT-5.6 Luna（52 分），緊追第一線大模型。
@@ -56,7 +56,7 @@ GitHub 專案 Issues 記錄了多起具體測試案例：
 
 同時，響應頭中頻繁出現 `X-Grok2api-Compatibility-Warnings: reasoning_encrypted_content_downgraded` 降階警告；而換到 Console 渠道的 `grok-4.5` 連續測試 10 次則全部正確且穩定。
 
-![grok2api GitHub Issue 916 截圖](/images/posts/model-eval-2026-08/github-issue-916-real.png)
+![grok2api GitHub Issue 916 截圖](/images/posts/model-eval-2026-08/github-issue-916-real.webp)
 
 *來源：[grok2api Issue #916: Build 渠道 grok-4.6 经 grok2api 调用时间歇性答错简单问题](https://github.com/chenyme/grok2api/issues/916)*
 
@@ -64,7 +64,7 @@ GitHub 專案 Issues 記錄了多起具體測試案例：
 
 在 [Issue #839](https://github.com/chenyme/grok2api/issues/839) 中，社群指出 Build 渠道的顯著降智特徵是「開啟思考但不返回推理內容」，並提出可透過代理重置與住宅 IP 輪換來改善。討論中也提到了社群常用來檢驗代碼物理邏輯的極限測試題目——「SVG 繪製鵜鶘騎自行車 2D 動畫」。
 
-![grok2api GitHub Issue 839 截圖](/images/posts/model-eval-2026-08/github-issue-839-real.png)
+![grok2api GitHub Issue 839 截圖](/images/posts/model-eval-2026-08/github-issue-839-real.webp)
 
 *來源：[grok2api Issue #839: 对于 Build/grok-4.5 开启思考但是不返回推理内容强制中断并重试请求](https://github.com/chenyme/grok2api/issues/839)*
 
@@ -132,7 +132,7 @@ GitHub 專案 Issues 記錄了多起具體測試案例：
 * **耗時**：15 分 09 秒
 * **實測表現**：腳部有正常旋轉轉動，自行車與鵜鶘的空間結構完整，動畫無 Bug。展現出頂級模型在深度 Reasoning 檔位下優秀的空間物理理解力。
 
-![GPT 5.6 Sol 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-01-gpt-56-sol.png)
+![GPT 5.6 Sol 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-01-gpt-56-sol.webp)
 
 ---
 
@@ -140,7 +140,7 @@ GitHub 專案 Issues 記錄了多起具體測試案例：
 * **指標數據**：1 輪 · 2 步 ｜ LLM 7m43s · 工具調用 0s ｜ 首 Token 平均 1.9s · 75 tok/s ｜ 快取命中 48% ｜ 輸入 50.2K tok · 輸出 34.4K tok ｜ 總耗時 7 分 42 秒
 * **實測表現**：腳部正常轉動，幾何構造正確無 Bug。在 Max 思考檔位下表現扎實，但耗時與 Token 消耗相比 Flash 版本大幅增加。
 
-![DeepSeek V4 Pro 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-02-deepseek-v4-pro.png)
+![DeepSeek V4 Pro 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-02-deepseek-v4-pro.webp)
 
 ---
 
@@ -156,7 +156,7 @@ GitHub 專案 Issues 記錄了多起具體測試案例：
 * **指標數據**：1 輪 · 2 步 ｜ LLM 1m47s · 工具調用 0s ｜ 首 Token 平均 3.3s · 83 tok/s ｜ 快取命中 34% ｜ 輸入 24.6K tok · 輸出 8.4K tok
 * **實測表現**：腳沒有旋轉轉動，僅呈現前後擺動，且與自行車踏板完全對不上。物理聯動未達到預期。
 
-![Grok 4.5 high Console 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-04-grok-45-console.png)
+![Grok 4.5 high Console 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-04-grok-45-console.webp)
 
 ---
 
@@ -164,7 +164,7 @@ GitHub 專案 Issues 記錄了多起具體測試案例：
 * **指標數據**：1 輪 · 2 步 ｜ LLM 45.7s · 工具調用 0s ｜ 首 Token 平均 21.7s · 5569 tok/s ｜ 快取命中 0% ｜ 輸入 28.9K tok · 輸出 13.1K tok
 * **實測表現**：靜態繪製精緻度與色彩表現全場最佳，但存在動畫邏輯 Bug：腳部完全沒有擺動，輪胎直接跑出畫面外。屬於「美工極佳但在高難度單一幾何代碼上物理閉環失敗」的典型案例。
 
-![Gemini 3.7 Flash high 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-05-gemini-37-flash.png)
+![Gemini 3.7 Flash high 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-05-gemini-37-flash.webp)
 
 ---
 
@@ -172,7 +172,7 @@ GitHub 專案 Issues 記錄了多起具體測試案例：
 * **指標數據**：1 輪 · 5 步 ｜ LLM 6m14s · 工具調用 0.1s ｜ 首 Token 平均 0.8s · 119 tok/s ｜ 快取命中 92% ｜ 輸入 113K tok · 輸出 44.1K tok
 * **實測表現**：腳部有正常旋轉轉動，畫面幾何正確無 Bug。生成品質完全比肩昂貴的 Pro 版本，展現出極高的性價比。
 
-![DeepSeek V4 Flash 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-06-deepseek-v4-flash.png)
+![DeepSeek V4 Flash 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-06-deepseek-v4-flash.webp)
 
 ---
 
@@ -191,7 +191,7 @@ GitHub 專案 Issues 記錄了多起具體測試案例：
 
 ![真 Grok 4.6 官方 Grok Build 終端執行截圖](/images/posts/model-eval-2026-08/pelican-test-07-real-grok-46-build-terminal.png)
 
-![真 Grok 4.6 滿血鵜鶘騎自行車 SVG 動畫瀏覽器渲染截圖](/images/posts/model-eval-2026-08/pelican-test-07-real-grok-46-build-browser.png)
+![真 Grok 4.6 滿血鵜鶘騎自行車 SVG 動畫瀏覽器渲染截圖](/images/posts/model-eval-2026-08/pelican-test-07-real-grok-46-build-browser.webp)
 
 ---
 

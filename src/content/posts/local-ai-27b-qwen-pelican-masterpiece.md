@@ -3,7 +3,7 @@ title: "我癱坐在核彈上！猶如看到椅子爆炸！本地開源模型相
 published: 2026-08-15
 updated: 2026-08-15
 description: "接續上一篇雲端 6 大模型批鬥大會！實測開源本地端 Qwen3.8-27B 在 LM Studio 上的逆襲：純思考 9 分鐘手搓競賽立體幾何動態二面角極值，並以 2-Bone 逆向運動學（IK）、七層海濱視差、空白鍵加速與吞小魚彩蛋，寫出擊潰雲端大模型的《鵜鶘，踩呀！》互動小遊戲。文內分享 42 分鐘思維鏈，以及 24G 顯卡留顯存打遊戲看 B 站、160k 上下文不爆顯存的實戰設定。"
-image: "/images/posts/local-ai-pelican-2026-08/cover.png"
+image: "/images/posts/local-ai-pelican-2026-08/cover.webp"
 tags: ["本地 AI", "AI 模型", "Qwen", "DeepSeek", "SVG 動畫"]
 category: "💻 技術實戰"
 draft: false
@@ -91,19 +91,19 @@ cos²φ = (3 - u)² / [3(7 - 2u - u²)]
 為了讓大家不用特意切回上一篇文章對照，這裡直接把雲端各大模型跑同一句 Prompt 的實測截圖搬過來：
 
 * **GPT 5.6 Sol（xhigh / Codex 體系）**：腳部有旋轉，空間結構完整無 Bug，滿血旗艦水準。
-![GPT 5.6 Sol 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-01-gpt-56-sol.png)
+![GPT 5.6 Sol 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-01-gpt-56-sol.webp)
 
 * **DeepSeek V4 Pro（Max 思考檔位）**：腳部正常轉動無 Bug，但消耗 5 萬 Token、耗時近 8 分鐘。
-![DeepSeek V4 Pro 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-02-deepseek-v4-pro.png)
+![DeepSeek V4 Pro 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-02-deepseek-v4-pro.webp)
 
 * **DeepSeek V4 Flash（Max 思考檔位）**：腳部正常轉動，生成質量完全比肩 Pro 版，性價比極高。
-![DeepSeek V4 Flash 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-06-deepseek-v4-flash.png)
+![DeepSeek V4 Flash 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-06-deepseek-v4-flash.webp)
 
 * **Gemini 3.7 Flash high**：靜態色彩美感全場最高，但輪胎直接飛出畫面外、腳部完全沒動。
-![Gemini 3.7 Flash high 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-05-gemini-37-flash.png)
+![Gemini 3.7 Flash high 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-05-gemini-37-flash.webp)
 
 * **Grok 4.5 high（Console 渠道）**：腳沒有旋轉只有前後擺動，踏板完全對不上。
-![Grok 4.5 high Console 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-04-grok-45-console.png)
+![Grok 4.5 high Console 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-04-grok-45-console.webp)
 
 * **Grok 4.6 high（Build 渠道）**：因遭遇 xAI IP 風控降智，生成幾何嚴重錯位，全是 Bug。
 ![Grok 4.6 high Build 鵜鶘騎自行車實測截圖](/images/posts/model-eval-2026-08/pelican-test-03-grok-46-build.png)
@@ -116,7 +116,7 @@ cos²φ = (3 - u)² / [3(7 - 2u - u²)]
 
 當我向本地 Qwen3.8-27B 下達完全相同的提示詞後，它長考並跑了 42 分鐘，直接輸出一整段 400+ 行、零外部圖片依賴、單一 HTML 檔打開就能跑的互動小遊戲——**《鵜鶘，踩呀！》**。
 
-![本地 Qwen 3.8 27B 生成之鵜鶘騎自行車實際運行截圖](/images/posts/local-ai-pelican-2026-08/pelican-masterpiece-browser.png)
+![本地 Qwen 3.8 27B 生成之鵜鶘騎自行車實際運行截圖](/images/posts/local-ai-pelican-2026-08/pelican-masterpiece-browser.webp)
 
 *實測畫面：在瀏覽器中直接開啟本地 Qwen3.8-27B 產出的 HTML 檔案（歸檔於專案目錄），包含完整貼紙風 UI、七層視差背景、IK 踩踏連桿與即時 HUD 儀表板。*
 
@@ -188,7 +188,7 @@ E.fishInner.style.transform = `scale(${fishOn ? 1 : 0.4})`;
 * **速度感拉滿**：車體後方自動浮現動漫式的白色車速破風線（Speedlines），右下角 HUD 儀表板指針飆破 **80+ km/h**，紅色「加速中！」標籤亮起脈動。
 * **細節彩蛋**：當車速超過閾值時，鵜鶘因衝刺而把大黃嘴喉囊張開，嘴裡還彈出一隻活蹦亂跳的小藍魚！
 
-![LM Studio 運行 Qwen 3.8 27B 生成代碼截圖](/images/posts/local-ai-pelican-2026-08/lmstudio-qwen-code.png)
+![LM Studio 運行 Qwen 3.8 27B 生成代碼截圖](/images/posts/local-ai-pelican-2026-08/lmstudio-qwen-code.webp)
 
 *LM Studio 終端生成實錄：Qwen3.8-27B 完整輸出 IK 求解器與多層視差邏輯，無任何截斷或語法錯誤。*
 
@@ -213,7 +213,7 @@ E.fishInner.style.transform = `scale(${fishOn ? 1 : 0.4})`;
 * **量化規格**：`Q4_K_M`（體積約 16.8 GB）
 * **核心優勢**：該版本透過 Heretic 移除了拒絕方向（Abliteration），並且**完美保留並驗證了多 Token 預測頭（MTP, Multi-Token Prediction）**。草稿 Token 命中率約 43.9%，對長代碼生成加速非常有感。
 
-![HuggingFace Qwen3.8 27B Uncensored 模型卡截圖](/images/posts/local-ai-pelican-2026-08/huggingface-qwen38-27b.png)
+![HuggingFace Qwen3.8 27B Uncensored 模型卡截圖](/images/posts/local-ai-pelican-2026-08/huggingface-qwen38-27b.webp)
 
 *模型來源：HuggingFace 上的 JonathanColetti/Qwen3.8-27B-Uncensored-GGUF 模型主頁。*
 

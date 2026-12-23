@@ -2,7 +2,7 @@
 title: 從零打造技術部落格：建站與邊緣計算實踐
 published: 2026-01-02
 description: 紀錄本站如何從 Fuwari 模板轉化為兼具極簡美學與 Cloudflare 邊緣技術的過程。
-image: /images/preview.png
+image: /images/preview.webp
 tags: ["網頁開發"]
 category: "💻 技術實戰"
 ---
@@ -86,7 +86,7 @@ graph TD
 
 - **個性化 Logo**：設計了專屬的幾何圖形標誌，並製作了 SVG 格式以適應不同解析度。
 - **配色系統**：基於 `oklch` 色彩空間進行動態主題色調整。OKLCH 相比傳統的 RGB 或 HSL，能提供更符合人類感知的亮度一致性，在深色與淺色模式切換時更為自然。
-- **動態背景**：整合第三方 API (`pic.acofork.com`) 實現每次訪問的隨機圖片背景，並利用 CSS `backdrop-filter` 增加毛玻璃質感。
+- **動態背景**：整合自架的隨機圖 API (`pic.typelin.me`) 實現每次訪問的隨機圖片背景，並利用 CSS `backdrop-filter` 增加毛玻璃質感。
 
 </details>
 

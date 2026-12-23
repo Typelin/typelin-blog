@@ -3,7 +3,7 @@ title: "2026 年中 AI 模型怎麼選？Claude、GPT、Gemini、Grok 的真正�
 published: 2026-07-17
 updated: 2026-07-18
 description: "從模型能力、Agent 工具、速度、成本、配額與使用限制，比較 Claude、GPT、Gemini、Grok；分享我如何把不同 AI 放進真正能完成專案的工作流。"
-image: "/images/posts/ai-frontier-2026-cover.png"
+image: "/images/posts/ai-frontier-2026-cover.webp"
 tags: ["AI 模型", "技術選型", "Grok", "Antigravity", "開發工具"]
 category: "💻 技術實戰"
 draft: false
@@ -47,7 +47,7 @@ draft: false
 
 例如 GPT 家族內部就有不同定位與 reasoning 強度。只寫「GPT-5.6」而不說檔位與執行環境，資訊其實不完整。
 
-![GPT-5.6 Sol / Terra / Luna 分檔對照](/images/posts/aa-2026-07/aa-chart-sol-terra-luna.png)
+![GPT-5.6 Sol / Terra / Luna 分檔對照](/images/posts/aa-2026-07/aa-chart-sol-terra-luna.webp)
 
 *圖：Artificial Analysis〈[GPT-5.6 has landed](https://artificialanalysis.ai/articles/gpt-5-6-has-landed)〉中的模型分檔快照。*
 
@@ -137,7 +137,7 @@ Grok 的吸引力不是每一項評測都第一，而是整體使用摩擦低。
 
 Coding Agent 評測不只測模型，也測模型被放在哪套工具裡。提示詞、上下文管理、終端操作與錯誤恢復策略，都會影響最後分數。
 
-![Coding Agent 相關圖](/images/posts/aa-2026-07/aa-chart-coding-agent.png)
+![Coding Agent 相關圖](/images/posts/aa-2026-07/aa-chart-coding-agent.webp)
 
 *圖：Artificial Analysis 的 Coding Agent 對照快照。Agent 工具本身也是能力的一部分。*
 
@@ -168,7 +168,7 @@ API 定價很好比較，但它只代表成本的一部分。
 
 一個單價較低、但需要重做三次的模型，不一定便宜；一個很強、但在工作一半時耗盡配額的訂閱，也不一定划算。
 
-![Cost per Intelligence Index Task（2026-07-16）](/images/posts/aa-2026-07/aa-cost-per-task-2026-07-16.png)
+![Cost per Intelligence Index Task（2026-07-16）](/images/posts/aa-2026-07/aa-cost-per-task-2026-07-16.webp)
 
 *圖：Artificial Analysis · Cost per Intelligence Index Task（2026-07-16）。任務成本通常比單看 Token 標價更接近實際體驗。*
 
@@ -191,7 +191,7 @@ API 定價很好比較，但它只代表成本的一部分。
 = 任務完成時間
 ```
 
-![Output Speed（2026-07-16）](/images/posts/aa-2026-07/aa-output-speed-2026-07-16.png)
+![Output Speed（2026-07-16）](/images/posts/aa-2026-07/aa-output-speed-2026-07-16.webp)
 
 *圖：Artificial Analysis · Output Speed（2026-07-16）。串流速度只是工作流中的一段。*
 

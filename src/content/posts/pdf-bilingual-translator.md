@@ -13,7 +13,7 @@ category: "💻 技術實戰"
 - **下載**：[Windows 免安裝版](https://github.com/Typelin/pdf-bilingual-translator/releases/latest)
 - **作品集**：[修正前後的互動對照](https://dev.typelin.me/#pdf-bilingual-translator)
 
-![閱讀器搜尋 key，左側原文和右側譯文的「金鑰」同步標成橘色。](/images/posts/pdf-bilingual-translator/paired-search-preview.png)
+![閱讀器搜尋 key，左側原文和右側譯文的「金鑰」同步標成橘色。](/images/posts/pdf-bilingual-translator/paired-search-preview.webp)
 
 *左右頁面對齊，搜尋英文術語 key，右邊譯文的「金鑰」會一起標亮。*
 

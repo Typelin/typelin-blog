@@ -2,7 +2,7 @@
 title: "訊號與系統基礎、傅立葉轉換、傅立葉級數及取樣基本概念與速解"
 published: 2026-01-03
 description: "訊號與系統核心概念速解，涵蓋訊號分類、LTI系統、傅立葉轉換、傅立葉級數、卷積、理想濾波器、取樣定理等，附詳細公式與速解訣竅！"
-image: "/images/articles/problem3_spectrum.png"
+image: "/images/articles/problem3_spectrum.webp"
 tags: ["訊號與系統"]
 category: "📚 課業筆記"
 draft: false
@@ -174,7 +174,7 @@ LTI 系統輸出：
 
 注意：DC 分量的 5 在兩種頻譜中**都是 5**，不變！
 
-![第3題頻譜分析](/images/articles/problem3_spectrum.png)
+![第3題頻譜分析](/images/articles/problem3_spectrum.webp)
 
 #### Step 3：傅立葉轉換 $X(f)$
 
@@ -294,7 +294,7 @@ X(f) = e^(jπ/4)δ(f-30) + e^(-jπ/4)δ(f+30) + 2e^(jπ)δ(f-50) + 2e^(-jπ)δ(f
 
 **完整過程一覽：**
 
-![完整卷積過程](/images/articles/conv_complete_process.png)
+![完整卷積過程](/images/articles/conv_complete_process.webp)
 
 ---
 
@@ -534,7 +534,7 @@ y(t) = ∫₀ᵗ e^(-3(t-τ)) dτ
 
 #### Step 2：各濾波器輸出
 
-![第5題濾波器分析](/images/articles/problem5_filters.png)
+![第5題濾波器分析](/images/articles/problem5_filters.webp)
 
 **🔵 低通濾波器 (LPF)** - 通過 $f < 500$ Hz
 
@@ -612,7 +612,7 @@ y_BSF = 3cos(400πt) + 4cos(800πt) + 8cos(900πt) + 3cos(9000πt)
 
 #### (1)-(4) 頻譜分析圖
 
-![第6題取樣頻譜](/images/articles/problem6_sampling.png)
+![第6題取樣頻譜](/images/articles/problem6_sampling.webp)
 
 **原始頻譜說明：**
 - $f = 0$：振幅 = 3（DC 分量）
@@ -790,7 +790,7 @@ $$\boxed{B = f_{max} = 200 \text{ Hz}}$$
 
 #### (2) 頻譜分析
 
-![第8題三角頻譜取樣](/images/articles/problem8_triangular.png)
+![第8題三角頻譜取樣](/images/articles/problem8_triangular.webp)
 
 **檢查是否混疊：**
 - 原始頻譜範圍：-200 到 200 Hz

@@ -3,7 +3,7 @@ title: "Gemini 終於抓回來了？拆包驗證 gemini-3.8-flash-exp-a（Gemini
 published: 2026-10-13
 updated: 2026-10-30
 description: "自從 Opus 4.6 之後一路掉隊的 Gemini，這次在亞太區灰測抽中 MODEL_PLACEHOLDER_M318（gemini-3.8-flash-exp-a / Gemini 4 Argon 路由）後表現判若兩人。本文整理 Google 放棄 3.5 Pro 直上 Argon 的情報脈絡、本機 SQLite gen_metadata Protobuf 拆包檢測腳本，以及同題「鵜鶘騎自行車 SVG 動畫」的 2-Bone IK 與自動看圖修 Bug 實錄。"
-image: "/images/posts/gemini-argon-2026-10/cover-sunset-fish.png"
+image: "/images/posts/gemini-argon-2026-10/cover-sunset-fish.webp"
 tags: ["AI 模型", "Gemini", "模型評測", "Antigravity", "SVG 動畫"]
 category: "💻 技術實戰"
 draft: false
@@ -21,7 +21,7 @@ draft: false
 
 拆開本機的會話資料庫一查，果然——帳號已經被路由到 **`MODEL_PLACEHOLDER_M318`（後端實際端點 `gemini-3.8-flash-exp-a`，即社群熱議的 Gemini 4 Argon 灰測路由）**。
 
-![gemini-3.8-flash-exp-a 生成之鵜鶘騎自行車：夕陽主題＋張嘴拋接鮮魚＋單車銅鈴聲波](/images/posts/gemini-argon-2026-10/cover-sunset-fish.png)
+![gemini-3.8-flash-exp-a 生成之鵜鶘騎自行車：夕陽主題＋張嘴拋接鮮魚＋單車銅鈴聲波](/images/posts/gemini-argon-2026-10/cover-sunset-fish.webp)
 
 *實測畫面：由 `gemini-3.8-flash-exp-a` 生成並經過雙視口自檢修正的《鵜鶘單車海濱巡航》2D SVG 動畫。*
 
@@ -160,17 +160,17 @@ for idx, size, data in cur.fetchall():
 
 先看一眼兩個月前 **Gemini 3.7 Flash high** 在同一道題目交出來的車禍現場（輪胎飛出畫面、腳完全不會動）：
 
-![2026 年 8 月 Gemini 3.7 Flash high 鵜鶘騎自行車翻車截圖](/images/posts/model-eval-2026-08/pelican-test-05-gemini-37-flash.png)
+![2026 年 8 月 Gemini 3.7 Flash high 鵜鶘騎自行車翻車截圖](/images/posts/model-eval-2026-08/pelican-test-05-gemini-37-flash.webp)
 
 再看今天 **`gemini-3.8-flash-exp-a`** 交出來的成品 **`gemini-3.8-flash-exp-a-pelican-on-a-bike.html`** 實際渲染畫面：
 
-![gemini-3.8-flash-exp-a 鵜鶘騎自行車：晴晝海濱巡航模式 (1280x720)](/images/posts/gemini-argon-2026-10/pelican-day-1280x720.png)
+![gemini-3.8-flash-exp-a 鵜鶘騎自行車：晴晝海濱巡航模式 (1280x720)](/images/posts/gemini-argon-2026-10/pelican-day-1280x720.webp)
 
 *晴晝海濱巡航模式（1280×720 桌面視口）：包含水手單車帽、橘黃大上喙與紅鉤、隨踩踏節奏晃動的彈性大喉囊、車頭藤編菜籃裡的鮮魚、海島燈塔與五層視差捲動背景。*
 
 點下底部控制列的 **「切換夕陽」** 與 **「拋接鮮魚 & 響鈴 (Space)」**：
 
-![gemini-3.8-flash-exp-a 鵜鶘騎自行車：夕陽餘暉＋張嘴拋魚＋單車銅鈴聲波](/images/posts/gemini-argon-2026-10/cover-sunset-fish.png)
+![gemini-3.8-flash-exp-a 鵜鶘騎自行車：夕陽餘暉＋張嘴拋魚＋單車銅鈴聲波](/images/posts/gemini-argon-2026-10/cover-sunset-fish.webp)
 
 *夕陽餘暉模式＋互動彩蛋觸發：按下空白鍵或按鈕時，鵜鶘上喙張開 24°、喉囊下沉，裡面的銀藍色小魚直接從上下喙之間躍起，同時車把上的黃銅車鈴發出金色聲波紋。*
 
@@ -200,7 +200,7 @@ for idx, size, data in cur.fetchall():
 
 接著它主動用 `replace_file_content` 補上窄螢幕動態 `viewBox` 計算與 `24°` 張嘴角度，重新跑第二次渲染截圖確認完全修復後，才把結果交給我：
 
-![模型透過 Headless Chromium 自檢看圖修正前後對比（v1 裁切穿模 vs v2 完整閉環）](/images/posts/gemini-argon-2026-10/pelican-mobile-self-fix-compare.png)
+![模型透過 Headless Chromium 自檢看圖修正前後對比（v1 裁切穿模 vs v2 完整閉環）](/images/posts/gemini-argon-2026-10/pelican-mobile-self-fix-compare.webp)
 
 *左圖（v1 修正前）：初版在 390×844 窄螢幕下左右車輪與嘴尖被切掉，小魚穿過上喙；右圖（v2 修正後）：模型自己看圖發現問題後，改用動態 `viewBox` 與修正張嘴包絡線，手機直向視口完整呈現且 0 水平溢出。*
 

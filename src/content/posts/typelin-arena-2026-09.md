@@ -2,7 +2,7 @@
 title: "同一道題，六個模型橫評：我的 AI 實測展廳開張了"
 published: 2026-09-04
 description: "同一個 prompt，六個模型橫評：Opus 88、本地 27B 85、Qwen 81、Spark 75、GLM 69、Gemini 61。只收能動手的東西。"
-image: "/images/posts/arena-2026-09/cover.png"
+image: "/images/posts/arena-2026-09/cover.webp"
 tags: ["AI 模型", "模型評測", "網頁開發"]
 category: "💻 技術實戰"
 draft: false
@@ -32,7 +32,7 @@ draft: false
 
 [點開玩 Opus](https://arena.typelin.me/works/opus/)
 
-![流動思考，Opus 4.6，88 分](/images/posts/arena-2026-09/cover.png)
+![流動思考，Opus 4.6，88 分](/images/posts/arena-2026-09/cover.webp)
 
 ## 第二名：本地 27B，85 分，自畫像
 
@@ -40,7 +40,7 @@ draft: false
 
 [點開玩 27B](https://arena.typelin.me/works/qw27/)
 
-![本地 27B 自畫像，85 分](/images/posts/arena-2026-09/qw27.png)
+![本地 27B 自畫像，85 分](/images/posts/arena-2026-09/qw27.webp)
 
 ## 第三名：Qwen，81 分，注意力場
 
@@ -48,7 +48,7 @@ draft: false
 
 [點開玩 Qwen](https://arena.typelin.me/works/qwen/)
 
-![注意力場，Qwen 3.8，81 分](/images/posts/arena-2026-09/qwen.png)
+![注意力場，Qwen 3.8，81 分](/images/posts/arena-2026-09/qwen.webp)
 
 ## 第四名：Spark，75 分，描圖紙
 
@@ -64,7 +64,7 @@ draft: false
 
 [點開玩 GLM](https://arena.typelin.me/works/glm/)
 
-![共鳴腔，GLM 69 分](/images/posts/arena-2026-09/glm.png)
+![共鳴腔，GLM 69 分](/images/posts/arena-2026-09/glm.webp)
 
 ## 第六名：Gemini，61 分，教材
 
@@ -72,19 +72,19 @@ draft: false
 
 [點開看教材](https://arena.typelin.me/works/gemini/)
 
-![暗黑科技風，Gemini 61 分](/images/posts/arena-2026-09/gemini.png)
+![暗黑科技風，Gemini 61 分](/images/posts/arena-2026-09/gemini.webp)
 
 ## 第二測：同一個 LOGO，再比一次
 
 第一測是自畫像，第二測每家拿同一個咲夢 LOGO 做落地站。點開作品後切到 LOGO落地 就是，五家全在站內。
 
-![咲夢落地站，第二測](/images/posts/arena-2026-09/sakimu.png)
+![咲夢落地站，第二測](/images/posts/arena-2026-09/sakimu.webp)
 
 ## 跟 Artificial Analysis 對一下
 
 下面是 AA Intelligence Index v4.1.1，九項解題基準綜合。拿來跟我的動手榜對著看，很有意思。
 
-![Artificial Analysis Intelligence Index v4.1.1](/images/posts/arena-2026-09/aa-index.png)
+![Artificial Analysis Intelligence Index v4.1.1](/images/posts/arena-2026-09/aa-index.webp)
 
 簡單說三點。
 

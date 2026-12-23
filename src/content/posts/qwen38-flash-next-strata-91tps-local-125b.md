@@ -3,7 +3,7 @@ title: "我靠，125B 本地模型跑到 91 tok/s：24GB RTX 5090 Laptop 的 Qwe
 published: 2026-09-29
 updated: 2026-09-29
 description: "在 RTX 5090 Laptop 24GB + 64GB DDR5 主機上，用 Strata 跑 Qwen3.8-Flash-Next 125B MoE：IQ2_XS、262K context、INT8 KV、MTP、GPU Vision，顯存控制在約 18GB，DSH 實際 SVG 任務一輪顯示 91 tok/s。這篇記錄完整配置、CPU/GPU 混合推理原理與真實使用代價。"
-image: "/images/posts/strata-qwen38-2026-09/dsh-91tps.png"
+image: "/images/posts/strata-qwen38-2026-09/dsh-91tps.webp"
 tags: ["本地 AI", "Qwen", "Strata", "硬體調優"]
 category: "💻 技術實戰"
 draft: false
@@ -23,7 +23,7 @@ draft: false
 
 所以這篇不是「我自己寫了一個 125B 推理引擎」，而是一次 **Strata 原項目的實機部署與調優紀錄**。模型則是 Qwen 團隊的 **[Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)**，本文使用 Strata 支援的 IQ2_XS 量化版本。
 
-![DSH 實測 Qwen3.8-Flash-Next，該輪顯示 91 tok/s](/images/posts/strata-qwen38-2026-09/dsh-91tps.png)
+![DSH 實測 Qwen3.8-Flash-Next，該輪顯示 91 tok/s](/images/posts/strata-qwen38-2026-09/dsh-91tps.webp)
 
 *這一輪是實際在 DSH 裡跑 SVG/HTML 任務。畫面右下角顯示 2 輪 2 步、91 tok/s；同一會話已到 52.7K tok，快取命中 0%。這是這一輪的實測值，不代表所有 context、prompt 都固定 91 tok/s。*
 
@@ -117,13 +117,13 @@ Qwen3.8-Flash-Next 是 MoE。Strata README 對這顆模型的描述很直白：�
 
 它真的給了我完整 HTML + SVG + SMIL 動畫。
 
-![Qwen3.8-Flash-Next 直接輸出完整 HTML / SVG 程式碼](/images/posts/strata-qwen38-2026-09/dsh-code.png)
+![Qwen3.8-Flash-Next 直接輸出完整 HTML / SVG 程式碼](/images/posts/strata-qwen38-2026-09/dsh-code.webp)
 
 這個回答在 DSH 裡顯示單次用量約 **34.3K tok**、耗時 **2 分 54 秒**；整個會話到截圖時累計 **52.7K tok**，最下面的即時統計顯示 **91 tok/s**。
 
 把它丟進 HTML Online Viewer，結果不是一坨語法錯誤，而是真的會動：
 
-![Qwen3.8-Flash-Next 生成的鵜鶘騎自行車 SVG 動畫實際畫面](/images/posts/strata-qwen38-2026-09/pelican-svg.png)
+![Qwen3.8-Flash-Next 生成的鵜鶘騎自行車 SVG 動畫實際畫面](/images/posts/strata-qwen38-2026-09/pelican-svg.webp)
 
 它這次走的是 **Pure SVG + SMIL，沒有 JavaScript**，輪子、腿、曲柄、路面虛線都做了同步動畫。視覺完成度沒有我之前那顆 27B 花 42 分鐘做出的互動版那麼瘋，但速度完全是另一個世界。
 

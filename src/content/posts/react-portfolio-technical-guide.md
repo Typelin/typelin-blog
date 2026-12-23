@@ -2,7 +2,7 @@
 title: "從零打造現代化個人作品集：React 19 + Three.js 技術實踐"
 published: 2026-01-06
 description: "深度解析一個結合 Vite、React 19、Three.js 與 Framer Motion 的前端作品集專案，從架構設計到效能優化的完整技術剖析。"
-image: "/images/articles/react-portfolio-cover.png"
+image: "/images/articles/react-portfolio-cover.webp"
 tags: ["網頁開發"]
 category: "💻 技術實戰"
 ---
