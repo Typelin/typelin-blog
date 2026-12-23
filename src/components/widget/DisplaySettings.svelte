@@ -125,21 +125,21 @@ onMount(() => {
         <div class="flex gap-1">
             <button aria-label="淺色模式"
                 class="w-[44px] h-[44px] md:w-10 md:h-7 rounded-md transition flex items-center justify-center active:scale-90
-                {theme === LIGHT_MODE ? 'bg-[var(--primary)] text-white' : 'bg-[var(--btn-regular-bg)] text-[var(--btn-content)] hover:bg-[var(--btn-regular-bg-hover)]'}"
+                {theme === LIGHT_MODE ? 'bg-[var(--primary)] text-white dark:text-black/80' : 'bg-[var(--btn-regular-bg)] text-[var(--btn-content)] hover:bg-[var(--btn-regular-bg-hover)]'}"
                 on:click={() => switchTheme(LIGHT_MODE)}
             >
                 <Icon icon="material-symbols:wb-sunny-rounded" class="text-[1.1rem]"></Icon>
             </button>
             <button aria-label="深色模式"
                 class="w-[44px] h-[44px] md:w-10 md:h-7 rounded-md transition flex items-center justify-center active:scale-90
-                {theme === DARK_MODE ? 'bg-[var(--primary)] text-white' : 'bg-[var(--btn-regular-bg)] text-[var(--btn-content)] hover:bg-[var(--btn-regular-bg-hover)]'}"
+                {theme === DARK_MODE ? 'bg-[var(--primary)] text-white dark:text-black/80' : 'bg-[var(--btn-regular-bg)] text-[var(--btn-content)] hover:bg-[var(--btn-regular-bg-hover)]'}"
                 on:click={() => switchTheme(DARK_MODE)}
             >
                 <Icon icon="material-symbols:dark-mode-rounded" class="text-[1.1rem]"></Icon>
             </button>
             <button aria-label="跟隨系統"
                 class="w-[44px] h-[44px] md:w-10 md:h-7 rounded-md transition flex items-center justify-center active:scale-90
-                {theme === AUTO_MODE ? 'bg-[var(--primary)] text-white' : 'bg-[var(--btn-regular-bg)] text-[var(--btn-content)] hover:bg-[var(--btn-regular-bg-hover)]'}"
+                {theme === AUTO_MODE ? 'bg-[var(--primary)] text-white dark:text-black/80' : 'bg-[var(--btn-regular-bg)] text-[var(--btn-content)] hover:bg-[var(--btn-regular-bg-hover)]'}"
                 on:click={() => switchTheme(AUTO_MODE)}
             >
                 <Icon icon="material-symbols:hdr-auto-rounded" class="text-[1.1rem]"></Icon>
@@ -178,7 +178,7 @@ onMount(() => {
         >
             停用背景
         </div>
-        <input type="checkbox" class="toggle-switch" checked={hideBg} on:change={toggleHideBg} />
+        <input type="checkbox" class="toggle-switch" aria-label="停用背景" checked={hideBg} on:change={toggleHideBg} />
     </div>
 
     <div class="flex flex-row gap-2 mb-3 items-center justify-between">
@@ -198,7 +198,7 @@ onMount(() => {
         >
             彩虹模式
         </div>
-        <input type="checkbox" class="toggle-switch" checked={isRainbowMode} on:change={toggleRainbow} />
+        <input type="checkbox" class="toggle-switch" aria-label="彩虹模式" checked={isRainbowMode} on:change={toggleRainbow} />
     </div>
 
     {#if isRainbowMode}
@@ -248,7 +248,7 @@ onMount(() => {
         >
             開發模式
         </div>
-        <input type="checkbox" class="toggle-switch" checked={isDevMode} on:change={toggleDevMode} />
+        <input type="checkbox" class="toggle-switch" aria-label="開發模式" checked={isDevMode} on:change={toggleDevMode} />
     </div>
 
     {#if isDevMode}

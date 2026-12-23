@@ -88,7 +88,7 @@ const hiddenCount = tags.length - shownTags.length;
                     </>
                 ))}
                 {hiddenCount > 0 && (
-                    <span class="ml-1.5 text-[13px] md:text-[0.9rem] font-bold text-neutral-400 dark:text-neutral-500 whitespace-nowrap"
+                    <span class="ml-1.5 text-[13px] md:text-[0.9rem] font-bold text-neutral-600 dark:text-neutral-400 whitespace-nowrap"
                           title={tags.slice(shownTags.length).map((t) => t.trim()).join("、")}>
                         +{hiddenCount}
                     </span>

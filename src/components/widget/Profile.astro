@@ -14,7 +14,7 @@ const config = profileConfig;
     <div class="px-1.5">
         <div class="font-bold text-[18px] md:text-xl text-center mb-1 dark:text-neutral-50 transition">{config.name}</div>
         <div class="h-1 w-5 bg-[var(--primary)] mx-auto rounded-full mb-2 transition"></div>
-        <div class="profile-bio text-center text-neutral-400 mb-3 transition">{config.bio}</div>
+        <div class="profile-bio text-center text-neutral-600 dark:text-neutral-400 mb-3 transition">{config.bio}</div>
         <div class="profile-links mb-1">
             {config.links.length > 1 && config.links.map(item => {
                 const isVirtual = ['discord', 'qq'].includes(item.name.toLowerCase());
@@ -42,14 +42,14 @@ const config = profileConfig;
         <!-- 全站瀏覽量統計 -->
         <div class="grid grid-cols-2 mt-3 pt-3 border-t border-neutral-300 dark:border-neutral-700">
             <div class="text-center">
-                <div class="text-[13px] md:text-[0.8rem] text-neutral-500 mb-1 flex items-center justify-center gap-1">
+                <div class="text-[13px] md:text-[0.8rem] text-neutral-500 dark:text-neutral-400 mb-1 flex items-center justify-center gap-1">
                     <Icon name="material-symbols:visibility-outline" class="text-base"></Icon>
                     <span>瀏覽量</span>
                 </div>
                 <div id="site-views" class="font-bold text-[18px] md:text-lg text-neutral-700 dark:text-neutral-300">-</div>
             </div>
             <div class="text-center border-l border-neutral-300 dark:border-neutral-700">
-                <div class="text-[13px] md:text-[0.8rem] text-neutral-500 mb-1 flex items-center justify-center gap-1">
+                <div class="text-[13px] md:text-[0.8rem] text-neutral-500 dark:text-neutral-400 mb-1 flex items-center justify-center gap-1">
                     <Icon name="material-symbols:person" class="text-base"></Icon>
                     <span>訪客數</span>
                 </div>

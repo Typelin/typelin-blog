@@ -211,12 +211,12 @@ $: search(keywordMobile, false);
       bg-black/[0.04] hover:bg-black/[0.06] focus-within:bg-black/[0.06]
       dark:bg-white/5 dark:hover:bg-white/10 dark:focus-within:bg-white/10
 ">
-    <Icon icon="material-symbols:search" class="absolute text-[1.25rem] pointer-events-none ml-3 transition my-auto text-black/30 dark:text-white/30"></Icon>
+    <Icon icon="material-symbols:search" class="absolute text-[1.25rem] pointer-events-none ml-3 transition my-auto text-black/60 dark:text-white/60"></Icon>
     <input placeholder="搜尋" aria-label="搜尋文章" bind:value={keywordDesktop} on:focus={() => search(keywordDesktop, true)} on:keydown={onSearchKey}
            class="transition-all pl-10 pr-12 text-sm bg-transparent outline-0
-         h-full w-36 2xl:w-40 active:w-48 focus:w-48 2xl:active:w-56 2xl:focus:w-56 text-black/50 dark:text-white/50"
+         h-full w-36 2xl:w-40 active:w-48 focus:w-48 2xl:active:w-56 2xl:focus:w-56 text-black/60 dark:text-white/60"
     >
-    <kbd class="absolute right-3 pointer-events-none text-[0.7rem] font-mono px-1.5 py-0.5 rounded border border-black/15 dark:border-white/15 text-black/35 dark:text-white/35">⌘K</kbd></div>
+    <kbd class="absolute right-3 pointer-events-none text-[0.7rem] font-mono px-1.5 py-0.5 rounded border border-black/15 dark:border-white/15 text-black/60 dark:text-white/60">⌘K</kbd></div>
 
 <!-- toggle btn for phone/tablet view -->
 <button on:click={togglePanel} aria-label="搜尋" id="search-switch"
@@ -233,10 +233,10 @@ top-20 left-4 md:left-[unset] right-4 shadow-2xl rounded-2xl p-2">
       bg-black/[0.04] hover:bg-black/[0.06] focus-within:bg-black/[0.06]
       dark:bg-white/5 dark:hover:bg-white/10 dark:focus-within:bg-white/10
   ">
-        <Icon icon="material-symbols:search" class="absolute text-[1.25rem] pointer-events-none ml-3 transition my-auto text-black/30 dark:text-white/30"></Icon>
+        <Icon icon="material-symbols:search" class="absolute text-[1.25rem] pointer-events-none ml-3 transition my-auto text-black/60 dark:text-white/60"></Icon>
         <input placeholder="搜尋文章" aria-label="搜尋文章" type="search" enterkeyhint="search" bind:value={keywordMobile} on:keydown={onSearchKey}
                class="pl-10 absolute inset-0 text-sm bg-transparent outline-0
-               focus:w-60 text-black/50 dark:text-white/50"
+               focus:w-60 text-black/60 dark:text-white/60"
         >
     </div>
 
