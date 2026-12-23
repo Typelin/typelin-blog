@@ -41,6 +41,8 @@
 - **淺色與深色主題**，主題色相可調整
 - **頁面轉場**：由 Swup 提供
 - **邊緣瀏覽計數器**：Cloudflare Workers + D1
+- **無第三方追蹤**：不載入分析、廣告或指紋辨識腳本
+- **圖片最佳化**：文章圖片以縮放後的 WebP 提供
 - **SEO**：sitemap、RSS 與 `robots.txt`
 
 ## 技術棧
@@ -62,8 +64,8 @@
 **需求：** Node.js 22.12+，以及透過 Corepack 啟用的 pnpm 9。
 
 ```bash
-git clone https://github.com/Typelin/fuwari.git
-cd fuwari
+git clone https://github.com/Typelin/typelin-blog.git
+cd typelin-blog
 corepack enable
 pnpm install
 pnpm dev                      # http://localhost:4321/
@@ -77,6 +79,7 @@ pnpm dev                      # http://localhost:4321/
 | `pnpm type-check` | 執行 `astro check` |
 | `pnpm verify` | 型別檢查、建置，並檢查輸出中所有站內連結 |
 | `pnpm new-post <slug>` | 建立新文章骨架 |
+| `python scripts/optimize-post-images.py` | 將文章圖片轉成縮放後的 WebP（需要 Pillow） |
 | `pnpm lint` / `pnpm format` | 用 Biome 檢查或格式化 `src/` |
 
 ## 部署
@@ -94,7 +97,7 @@ pnpm dev                      # http://localhost:4321/
 ## 專案結構
 
 ```text
-fuwari/
+typelin-blog/
 ├── src/
 │   ├── components/           # Astro 與 Svelte 元件（導覽列、搜尋、側欄小工具）
 │   │   └── widget/           # 側欄小工具：個人資料、分類、標籤、目錄、行事曆
@@ -121,8 +124,8 @@ Fork 自 [Misakimei233/fuwari](https://github.com/Misakimei233/fuwari)，其上�
 | 分類 | 自由分類 | 四大分類：技術、課業、生活、公告 |
 | Banner | 啟用 | 停用 |
 | 背景 | 無 | 隨機背景圖 |
-| 流量統計 | Umami | 自建 Cloudflare Workers + D1 計數器 |
-| 頁面 | 首頁、歸檔、關於 | 另增課表、行事曆、友鏈、贊助 |
+| 流量統計 | Umami 與廣告腳本 | 無第三方追蹤；自建 Cloudflare Workers + D1 瀏覽計數器 |
+| 頁面 | 首頁、歸檔、關於 | 另增課表、行事曆、友鏈 |
 
 其他改動包含 Discord 帳號一鍵複製、行動版回到頂部按鈕、客製化頁尾，以及每篇文章的授權聲明區塊。
 

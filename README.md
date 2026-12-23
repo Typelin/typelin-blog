@@ -41,6 +41,8 @@ The source of [typelin.me](https://typelin.me), a Traditional Chinese blog on AI
 - **Light and dark themes** with an adjustable theme hue
 - **Smooth page transitions** powered by Swup
 - **Edge view counter** on Cloudflare Workers and D1
+- **No third-party trackers**: no analytics, ad or fingerprinting scripts
+- **Optimised images**: post images are served as resized WebP
 - **SEO**: sitemap, RSS feed and `robots.txt`
 
 ## Tech stack
@@ -62,8 +64,8 @@ The source of [typelin.me](https://typelin.me), a Traditional Chinese blog on AI
 **Prerequisites:** Node.js 22.12+ and pnpm 9 (enabled through Corepack).
 
 ```bash
-git clone https://github.com/Typelin/fuwari.git
-cd fuwari
+git clone https://github.com/Typelin/typelin-blog.git
+cd typelin-blog
 corepack enable
 pnpm install
 pnpm dev                      # http://localhost:4321/
@@ -77,6 +79,7 @@ pnpm dev                      # http://localhost:4321/
 | `pnpm type-check` | Run `astro check` |
 | `pnpm verify` | Type-check, build and check every internal link in the output |
 | `pnpm new-post <slug>` | Create a new post skeleton |
+| `python scripts/optimize-post-images.py` | Convert post images to resized WebP (requires Pillow) |
 | `pnpm lint` / `pnpm format` | Check or format `src/` with Biome |
 
 ## Deployment
@@ -94,7 +97,7 @@ To run your own copy, update `site` in `astro.config.mjs` and `siteConfig`, `pro
 ## Project structure
 
 ```text
-fuwari/
+typelin-blog/
 ├── src/
 │   ├── components/           # Astro and Svelte components (navbar, search, widgets)
 │   │   └── widget/           # Sidebar widgets: profile, categories, tags, TOC, calendar
@@ -121,8 +124,8 @@ Forked from [Misakimei233/fuwari](https://github.com/Misakimei233/fuwari), which
 | Categories | Free-form | Four pillars: tech, coursework, life, announcements |
 | Banner | Enabled | Disabled |
 | Background | None | Random background image |
-| Analytics | Umami | Self-hosted counter on Cloudflare Workers + D1 |
-| Pages | Home, archive, about | Adds schedule, calendar, friends and sponsors |
+| Analytics | Umami and ad scripts | No third-party trackers; self-hosted view counter on Cloudflare Workers + D1 |
+| Pages | Home, archive, about | Adds schedule, calendar and friends |
 
 Other changes include a Discord handle copy button, a mobile back-to-top button, a customised footer and a per-post license notice.
 
