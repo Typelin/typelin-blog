@@ -1,6 +1,6 @@
 // 抓換頁那一下的主執行緒 trace，找出到底是什麼在卡。
 // 用法：node scripts/trace-transition.mjs
-import puppeteer from 'file:///D:/Antigravity_proj/important/typlin-arena/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import puppeteer from 'puppeteer-core';
 
 const BASE = process.env.BLOG_URL || 'http://localhost:4321';
 

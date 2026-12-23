@@ -1,7 +1,7 @@
 import os
 from playwright.sync_api import sync_playwright
 
-output_dir = r"D:\Antigravity_proj\important\personal-web\部落格-Fuwari\public\images\posts\model-eval-2026-08"
+output_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public", "images", "posts", "model-eval-2026-08")
 os.makedirs(output_dir, exist_ok=True)
 
 def render_html_to_image(html_content, output_path, viewport={'width': 1200, 'height': 800}, device_scale_factor=2):

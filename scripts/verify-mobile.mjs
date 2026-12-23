@@ -1,5 +1,5 @@
 // 手機橫滑列驗收：400px 下 chips 可見、四張大卡隱藏；1440 下反之。
-import puppeteer from 'file:///D:/Antigravity_proj/important/typlin-arena/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import puppeteer from 'puppeteer-core';
 
 let failures = 0;
 const ok = (name, cond) => {

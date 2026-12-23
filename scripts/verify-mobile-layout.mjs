@@ -2,7 +2,7 @@
 // 重點是這次改動動到 grid 結構（左欄包進 #left-panel-wrapper），
 // 要確認手機上的「先後順序」與斷點沒有被弄壞。
 // 用法：node scripts/verify-mobile-layout.mjs
-import puppeteer from 'file:///D:/Antigravity_proj/important/typlin-arena/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import puppeteer from 'puppeteer-core';
 
 const BASE = process.env.BLOG_URL || 'http://localhost:4321';
 const POST = '/posts/typelin-arena-2026-09/';

@@ -1,6 +1,6 @@
 // 檢查執行期設定與關鍵 CSS 是否真的生效。
 // 用法：node scripts/check-runtime.mjs [path]
-import puppeteer from 'file:///D:/Antigravity_proj/important/typlin-arena/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import puppeteer from 'puppeteer-core';
 
 const BASE = process.env.BLOG_URL || 'http://localhost:4321';
 const path = process.argv[2] || '/';

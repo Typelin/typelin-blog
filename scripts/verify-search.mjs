@@ -1,6 +1,6 @@
 // 搜尋列驗收：⌘K 提示存在，按下聚焦輸入框。
 // 用法：blog preview 跑在 4322，node scripts/verify-search.mjs（需 arena 的 puppeteer-core）
-import puppeteer from 'file:///D:/Antigravity_proj/important/typlin-arena/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import puppeteer from 'puppeteer-core';
 
 let failures = 0;
 const ok = (name, cond) => {

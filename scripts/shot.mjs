@@ -1,6 +1,6 @@
 // 對指定路徑截圖，用來肉眼驗證版面。
 // 用法：node scripts/shot.mjs /schedule/ out.png [width] [height] [waitMs]
-import puppeteer from 'file:///D:/Antigravity_proj/important/typlin-arena/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import puppeteer from 'puppeteer-core';
 
 const BASE = process.env.BLOG_URL || 'http://localhost:4321';
 const [path = '/', out = 'shot.png', w = '1440', h = '1200', wait = '5000'] = process.argv.slice(2);

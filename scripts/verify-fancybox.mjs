@@ -1,6 +1,6 @@
 // 燈箱行為驗收：文章配圖點擊跳窗（含 AA 大表）。
 // 用法：blog preview 跑在 4322，node scripts/verify-fancybox.mjs（需 arena 的 puppeteer-core）
-import puppeteer from 'file:///D:/Antigravity_proj/important/typlin-arena/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import puppeteer from 'puppeteer-core';
 
 const BASE = 'http://localhost:4322';
 let failures = 0;

@@ -1,7 +1,7 @@
 // 逐幀抓換頁過程，偵測「閃一下」。截圖取樣太慢會漏掉單幀閃光，
 // 所以走 CDP screencast，每個畫面都收到。
 // 用法：node scripts/cast-transition.mjs [selector]
-import puppeteer from 'file:///D:/Antigravity_proj/important/typlin-arena/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import puppeteer from 'puppeteer-core';
 
 const BASE = process.env.BLOG_URL || 'http://localhost:4321';
 const SELECTOR = process.argv[2] || 'main a[href^="/posts/"]';

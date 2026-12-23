@@ -2,7 +2,7 @@
 // 用法：node scripts/verify-transition.mjs [--slow] [--no-vt]
 //   --slow  把 View Transition 拉長到 2.4s，方便抓「閃一下」的亮度凹陷。
 //   --no-vt 在點擊前把 document.startViewTransition 拿掉，做 A/B 對照。
-import puppeteer from 'file:///D:/Antigravity_proj/important/typlin-arena/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import puppeteer from 'puppeteer-core';
 
 const BASE = process.env.BLOG_URL || 'http://localhost:4321';
 const SLOW = process.argv.includes('--slow');
