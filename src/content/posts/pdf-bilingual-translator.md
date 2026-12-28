@@ -70,7 +70,7 @@ PDF 看起來有段落、有表格，檔案裡通常只記著「這個字畫在�
 
 ### 兩欄的字疊在一起
 
-![同一篇論文的首頁。修正前作者、摘要和右欄文字互相重疊，修正後各自回到原本的位置。](/images/posts/pdf-bilingual-translator/columns-pair.webp)
+![同一篇論文的首頁。修正前作者、摘要和右欄文字互相重疊，修正後各自回到原本的位置。](/images/posts/pdf-bilingual-translator/columns-pair-v112.webp)
 
 *修正後以 1.1.2 重新翻譯，右欄還有一處英文沒翻到。資料來源：[arXiv:2210.08904](https://arxiv.org/abs/2210.08904)*
 
@@ -158,7 +158,7 @@ PDF 只要指定每行從哪裡開始畫，看起來就有縮排，底下不一�
 
 ## 還沒解決的問題
 
-![MR60BHA2 規格書第 3 腳 HOLD 的說明，譯文第二行多出「裝置」兩個字。](/images/posts/pdf-bilingual-translator/hold-open-issue.webp)
+![MR60BHA2 規格書第 3 腳 HOLD 的說明，譯文第二行多出「裝置」兩個字。](/images/posts/pdf-bilingual-translator/hold-open-issue-v112.webp)
 
 *[60GHz 專案](https://60gigahertz.uk/demo)使用的 MR60BHA2 規格書，以 1.1.2 翻譯。*
 
